@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameOnStore</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  
+  <!-- Header Section -->
+  <header id="container">
+    <div class="logo" role="banner">
+      <a href="/index.html"><img src="static/Images/logo.png" alt="logo"></a>
+    </div>
+
+    <!-- Mobile controls: grouped so they sit side-by-side -->
+    <div class="mobile-controls" aria-hidden="false">
+      <button class="search-toggle" aria-label="Toggle search" aria-expanded="false">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="hamburger">
+  <i class="fa-solid fa-bars"></i>
+  <i class="fa-solid fa-xmark"></i>
+</button>
+
+    </div>
+    
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+      <button class="btn btn-outline-success" type="submit">Search</button>
+    </form>
+
+    <!-- add id to nav for toggling -->
+    <ul class="nav" id="navMenu">
+      <li><i class="fa-solid fa-house-chimney"></i><a href="/index.html">Home</a></li>
+      <li><i class="fas fa-th-large"></i><a href="#collection">Collection</a></li>
+      <li><i class="fa-solid fa-heart"></i><a href="#wishlist">Wish List</a></li>
+      <li><i class="fa-solid fa-shopping-cart"></i><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+      <li><i class="fa-solid fa-user"></i><a href="#account">Account</a></li>
+    </ul>
+
+  </header>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="background-img">
+      <img src="static/Images/bg.png" alt="Sports Background">
+    </div>
+    <div class="hero-content">
+      <h1>Welcome to GameOn Store</h1>
+      <p>Your ultimate destination for premium sports equipment</p>
+      <button>SHOP NOW</button>
+    </div>
+  </section>
+  <!-- Category Section -->
+  <section class="category-section">
+    <h2>Explore Our Sports Categories</h2>
+    <div class="slider-wrapper">
+      <button class="slider-btn left" onclick="scrollSlider(-1)">&#10094;</button>
+
+      <div class="slider-container" id="sliderContainer">
+        <div class="slider" id="imageSlider">
+          <a href="/category/cricket.html">
+            <div class="category cricket">
+              <img src="static/Images/cricket.webp" alt="cricket">
+              <div class="category-overlay">
+                <h3>Cricket Accessories</h3>
+              </div>
+          </a>
+        </div>
+        <div class="category football">
+          <img src="static/Images/football img.jpg" alt="football">
+          <div class="category-overlay">
+            <h3>Football Accessories</h3>
+          </div>
+        </div>
+        <div class="category tennis">
+          <img src="static/Images/tennis kit.webp" alt="tennis">
+          <div class="category-overlay">
+            <h3>Tennis Accessories</h3>
+          </div>
+        </div>
+        <div class="category hockey">
+          <img src="static/Images/hockey-kit.webp" alt="hockey">
+          <div class="category-overlay">
+            <h3>Hockey Accessories</h3>
+          </div>
+        </div>
+        <div class="category volleyball">
+          <img src="static/Images/volleyball kit.webp" alt="volleyball">
+          <div class="category-overlay">
+            <h3>Volleyball Accessories</h3>
+          </div>
+        </div>
+        <div class="category basketball">
+          <img src="static/Images/basketball kit.jpg" alt="basketball">
+          <div class="category-overlay">
+            <h3>Basketball Accessories</h3>
+          </div>
+        </div>
+        <div class="category badminton">
+          <img src="static/Images/badminton kit.jpg" alt="badminton">
+          <div class="category-overlay">
+            <h3>Badminton Accessories</h3>
+          </div>
+        </div>
+        <div class="category baseball">
+          <img src="static/Images/baseball kit.png" alt="baseball">
+          <div class="category-overlay">
+            <h3>Baseball Accessories</h3>
+          </div>
+        </div>
+        <!-- Add more images here -->
+      </div>
+    </div>
+
+    <button class="slider-btn right" onclick="scrollSlider(1)">&#10095;</button>
+    </div>
+
+  </section>
+
+  <script>
+   
+    function scrollSlider(direction) {
+      const container = document.getElementById("sliderContainer");
+      const scrollAmount = 220; // Adjust based on your image + gap
+      container.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
+      });
+    }
+      // simple search for static products
+  const searchForm = document.querySelector('.d-flex');
+  const searchInput = document.querySelector('.form-control');
+
+  searchForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const query = searchInput.value.toLowerCase().trim();
+    const products = document.querySelectorAll('.product');
+    let found = false;
+
+    products.forEach(product => {
+      const name = product.querySelector('h3').textContent.toLowerCase();
+      if (name.includes(query)) {
+        product.style.display = 'block';
+        found = true;
+      } else {
+        product.style.display = 'none';
+      }
+    });
+
+    if (!found) alert('No matching products found!');
+  });
+  </script>
+
+  <!-- Product Listing Section -->
+  <section id="collection" class="products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="static/Images/bat.webp" alt="Cricket Bat">
+        <h3>Pro Cricket Bat</h3>
+        <p>High-quality willow bat for professionals</p>
+        <p class="price">$99.99</p>
+        <button class="add-to-cart" data-id="1" data-name="Pro Cricket Bat" data-price="99.99">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="static/Images/football.webp" alt="Football">
+        <h3>Elite Football</h3>
+        <p>Durable synthetic leather football</p>
+        <p class="price">$29.99</p>
+        <button class="add-to-cart" data-id="2" data-name="Elite Football" data-price="29.99">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="static/Images/tennis racket.webp" alt="Tennis Racket">
+        <h3>Power Tennis Racket</h3>
+        <p>Lightweight and durable racket</p>
+        <p class="price">$79.99</p>
+        <button class="add-to-cart" data-id="3" data-name="Power Tennis Racket" data-price="79.99">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="static/Images/hockey stick.webp" alt="Hockey Stick">
+        <h3>Pro Hockey Stick</h3>
+        <p>Carbon fiber stick for precision</p>
+        <p class="price">$129.99</p>
+        <button class="add-to-cart" data-id="4" data-name="Pro Hockey Stick" data-price="129.99">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers Section -->
+  <section id="best-sellers" class="products">
+    <h2>Best Sellers</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="static/Images/premium volleyball.jpg" alt="Volleyball">
+        <h3>Premium Volleyball</h3>
+        <p>High-quality volleyball for competitive play</p>
+        <p class="price">$34.99</p>
+        <button class="add-to-cart" data-id="5" data-name="Premium Volleyball" data-price="34.99">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="static/Images/pro basketball.jpg" alt="Basketball">
+        <h3>Pro Basketball</h3>
+        <p>Durable basketball for indoor and outdoor use</p>
+        <p class="price">$39.99</p>
+        <button class="add-to-cart" data-id="6" data-name="Pro Basketball" data-price="39.99">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="static/Images/speed badminton racket.jpg" alt="Badminton Racket">
+        <h3>Speed Badminton Racket</h3>
+        <p>Lightweight racket for quick swings</p>
+        <p class="price">$59.99</p>
+        <button class="add-to-cart" data-id="7" data-name="Speed Badminton Racket" data-price="59.99">Add to
+          Cart</button>
+      </div>
+      <div class="product">
+        <img src="static/Images/elite baseball glove.jpg" alt="Baseball Glove">
+        <h3>Elite Baseball Glove</h3>
+        <p>Premium leather glove for superior grip</p>
+        <p class="price">$89.99</p>
+        <button class="add-to-cart" data-id="8" data-name="Elite Baseball Glove" data-price="89.99">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h3>GameOn Store</h3>
+        <p>Your trusted destination for premium sports gear and accessories.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="#collection">Collection</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="/category/cricket.html">Cricket</a></li>
+          <li><a href="/category/football.html">Football</a></li>
+          <li><a href="/category/tennis.html">Tennis</a></li>
+          <li><a href="/category/basketball.html">Basketball</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-media">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 GameOn Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- add toggle script near end of body (before closing </body>) -->
+  <script>
+  // mobile nav + search toggle
+  (function(){
+    const btn = document.querySelector('.hamburger');
+    const nav = document.getElementById('navMenu');
+    const searchBtn = document.querySelector('.search-toggle');
+    const header = document.getElementById('container');
+    const searchForm = document.querySelector('.d-flex');
+
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.classList.toggle('open');
+        nav.classList.toggle('open');
+      });
+    }
+
+    if (searchBtn && searchForm && header) {
+      searchBtn.addEventListener('click', () => {
+        const expanded = searchBtn.getAttribute('aria-expanded') === 'true';
+        searchBtn.setAttribute('aria-expanded', String(!expanded));
+        header.classList.toggle('search-open');
+
+        // optionally focus input when opened
+        if (header.classList.contains('search-open')) {
+          const input = searchForm.querySelector('input[type="search"]');
+          setTimeout(() => input && input.focus(), 50);
+        }
+      });
+    }
+
+    // close overlays when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target)) {
+        header.classList.remove('search-open');
+        if (searchBtn) searchBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+  </script>
+
+</body>
+
+</html>
